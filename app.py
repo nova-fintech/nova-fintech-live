@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, redirect, url_value_preprocessor, url_for, flash, session
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 from supabase import create_client, Client
 
 app = Flask(__name__)
