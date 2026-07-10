@@ -1,1 +1,56 @@
-<html><head><style>body{font-family:sans-serif;background:#0f172a;color:white;padding:40px;}div{background:#1e293b;padding:30px;border-radius:12px;max-width:400px;margin-bottom:20px;}h1{color:#38bdf8;}h2{color:#4ade80;font-size:36px;margin:10px 0;}</style></head><body><h1>NovaFintech</h1><div><h3>Total Balance</h3><h2>£12,450.00</h2><p>Account: **** 4321</p></div></body></html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #1e293b; padding: 40px; border-radius: 12px; text-align: center; width: 350px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); }
+        h2 { margin-bottom: 5px; color: #38bdf8; }
+        p { color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
+        #paypal-button-container { margin-top: 20px; }
+        .logout-btn { display: inline-block; margin-top: 20px; color: #f87171; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>NovaFintech Premium</h2>
+        <p>Unlock advanced automated AI insights for just $19.99/month.</p>
+        
+        <!-- The PayPal Button container -->
+        <div id="paypal-button-container"></div>
+        
+        <br>
+        <a href="/logout" class="logout-btn">Log Out</a>
+    </div>
+
+    <!-- Include the PayPal JavaScript SDK (Using Sandbox Testing Mode) -->
+    <!-- Replace "test" with your actual PayPal Client ID when you have it -->
+    <script src="https://paypal.com"></script>
+    
+    <script>
+        paypal.Buttons({
+            // Set up the transaction details when the button is clicked
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '19.99' // The subscription or item cost
+                        },
+                        description: 'NovaFintech Premium Account Access'
+                    }]
+                });
+            },
+            // Execute the payment when the user approves it on PayPal
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    alert('Transaction completed by ' + details.payer.name.given_name + '! Welcome to Premium.');
+                    // You can redirect them to a success page here if you want
+                });
+            },
+            // Handle technical connection errors gracefully
+            onError: function(err) {
+                console.error('PayPal Checkout Error: ', err);
+                alert('An error occurred during payment processing. Please try again.');
+            }
+        }).render('#paypal-button-container'); // Renders the smart buttons into the container above
+    </script>
+</body>
+</html>
